@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+<!-- CAMPUSNAV:BEGIN -->
+## CampusNav architecture
+- Keep the navigation views on `/` with illustrative campus data and pure route helpers in browser-safe modules; this keeps the prototype self-contained and route logic independently testable.
+<!-- CAMPUSNAV:END -->
