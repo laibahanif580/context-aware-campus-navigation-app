@@ -1,4 +1,4 @@
-import { DoorOpen, Elevator, MapPin } from "lucide-react";
+import { ArrowUpDown, DoorOpen, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CAMPUS_BUILDING_PLANS } from "@/lib/campus-data";
@@ -63,7 +63,7 @@ export function IndoorFloorPlan({
               aria-pressed={selectedRoomId === room.id}
               onClick={() => onSelectRoom(room.id)}
             >
-              {room.category === "Lift" ? <Elevator aria-hidden="true" /> : <MapPin aria-hidden="true" />}
+              {room.category === "Lift" ? <ArrowUpDown aria-hidden="true" /> : <MapPin aria-hidden="true" />}
               {room.name}
             </Button>
           </div>
@@ -74,7 +74,7 @@ export function IndoorFloorPlan({
       </div>
       <div className="flex flex-wrap gap-4 border-t border-border px-4 py-3 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" /> Selected room</span>
-        <span className="inline-flex items-center gap-1.5"><Elevator className="size-3.5" /> Lift marker</span>
+        <span className="inline-flex items-center gap-1.5"><ArrowUpDown className="size-3.5" /> Lift marker</span>
         <span>Room positions are illustrative</span>
       </div>
     </div>

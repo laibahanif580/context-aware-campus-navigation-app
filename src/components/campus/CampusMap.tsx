@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   CAMPUS_LOCATIONS,
   CAMPUS_PATHWAYS,
-  getCampusLocation,
   type CampusLocation,
 } from "@/lib/campus-data";
-import type { CampusRoute } from "@/lib/campus-routing";
+import { getCampusLocation, type CampusRoute } from "@/lib/campus-routing";
 
 interface CampusMapProps {
   selectedLocationId: string | null;
@@ -41,13 +40,14 @@ export function CampusMap({
         if (disposed || !mapElementRef.current) return;
 
         const leaflet = leafletModule.default;
-        map = leaflet
+        const createdMap = leaflet
           .map(mapElementRef.current, {
             zoomControl: true,
             scrollWheelZoom: false,
             attributionControl: true,
           })
           .setView([37.42295, -122.08415], 17);
+        map = createdMap;
 
         leaflet
           .tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -55,7 +55,7 @@ export function CampusMap({
             attribution:
               '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
           })
-          .addTo(map);
+          .addTo(createdMap);
 
         const root = getComputedStyle(document.documentElement);
         const routeColor = root.getPropertyValue("--brand-teal").trim();
@@ -76,7 +76,7 @@ export function CampusMap({
               opacity: 0.9,
               weight: 5,
             })
-            .addTo(map);
+            .addTo(createdMap);
         });
 
         if (route) {
@@ -89,7 +89,7 @@ export function CampusMap({
                 routeLocations.map((location) => location.coordinates),
                 { color: routeColor, opacity: 0.95, weight: 6 },
               )
-              .addTo(map);
+              .addTo(createdMap);
           }
         }
 
@@ -120,15 +120,15 @@ export function CampusMap({
 
           leaflet
             .marker(location.coordinates, { icon: marker, title: location.name })
-            .addTo(map as import("leaflet").Map)
+            .addTo(createdMap)
             .on("click", () => onSelectLocation(location))
             .bindTooltip(location.name, { direction: "top", offset: [0, -9] });
         });
 
         const mapBounds = leaflet.latLngBounds(CAMPUS_LOCATIONS.map((location) => location.coordinates));
-        map.fitBounds(mapBounds, { padding: [28, 28], maxZoom: 18 });
+        createdMap.fitBounds(mapBounds, { padding: [28, 28], maxZoom: 18 });
         setMapReady(true);
-        resizeObserver = new ResizeObserver(() => map?.invalidateSize());
+        resizeObserver = new ResizeObserver(() => createdMap.invalidateSize());
         resizeObserver.observe(element);
       } catch {
         if (!disposed) setMapError(true);
