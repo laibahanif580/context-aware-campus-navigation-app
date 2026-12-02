@@ -408,18 +408,6 @@ export const CAMPUS_PATHWAYS: CampusPathway[] = [
     instruction: "Follow the covered east connector to Engineering Workshop.",
   },
   {
-    id: "engineering-lab-link",
-    from: "engineering-lab",
-    to: "engineering-lab",
-    name: "Engineering Workshop Lift",
-    distanceMeters: 1,
-    isOpen: true,
-    isStepFree: true,
-    isCovered: true,
-    isQuiet: true,
-    instruction: "Continue inside to Engineering Lab 210.",
-  },
-  {
     id: "science-computing-link",
     from: "science-block",
     to: "computer-science",
@@ -554,6 +542,24 @@ export const SAMPLE_SCHEDULE = [
     note: "Lecture Hall A",
   },
 ];
+
+export const LOCATION_FACILITIES: Record<string, string[]> = {
+  "main-entrance": ["Campus information board", "Drop-off point"],
+  "north-quad": ["Seating", "Wayfinding signs"],
+  "main-library": ["Study desks", "Lending desk", "Quiet reading room", "Printing"],
+  "covered-arcade": ["Sheltered walkway", "Seating"],
+  "admin-office": ["Admissions enquiries", "Records", "Reception"],
+  "accessible-entrance": ["Level approach (sample data)", "Automatic door (sample data)"],
+  "student-hub": ["Student support", "Lockers", "Common room"],
+  cafeteria: ["Hot food", "Drinking water", "Seating"],
+  "science-block": ["Laboratories", "Computer rooms", "Lift (sample floor plan)"],
+  "lecture-hall": ["Tiered seating", "Projector", "Hearing loop (sample data)"],
+  "engineering-lab": ["Workbenches", "Safety station"],
+  "computer-science": ["Department office", "Staff rooms", "Notice board"],
+  "seminar-204": ["Seminar seating", "Whiteboard"],
+  "student-services": ["Help desk", "ID cards", "Campus information"],
+  "campus-garden": ["Benches", "Quiet green space"],
+};
 
 export const SAMPLE_QR_CODES: Record<string, string> = {
   "CAMPUSNAV:main-entrance": "main-entrance",
