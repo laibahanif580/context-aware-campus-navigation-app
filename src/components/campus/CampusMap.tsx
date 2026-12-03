@@ -105,7 +105,7 @@ export function CampusMap({
               opacity: 0.3,
               weight: 2,
             })
-            .addTo(map);
+            .addTo(createdMap);
         });
 
         CAMPUS_LOCATIONS.forEach((location) => {
