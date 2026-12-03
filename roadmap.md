@@ -1,6 +1,7 @@
 # CampusNav build roadmap
 
-- [ ] Use the uploaded brief plus the linked Figma and Stitch references as the requirements source.
-- [ ] Implement the CampusNav low-fidelity 16-screen navigation prototype at `/`.
-- [ ] Add app-specific page metadata and verify the core interaction and preview health.
-- [ ] Run the relevant test, review this roadmap, and commit the completed work.
+- [x] Use the uploaded brief plus the linked Figma and Stitch references as the requirements source.
+- [x] Implement the CampusNav navigation views, sample data, and route calculation.
+- [ ] Connect the CampusNav experience to `/` and add app-specific page metadata.
+- [ ] Verify the route-planning flow and mobile layout, then run relevant tests and check preview health.
+- [ ] Review this roadmap and commit the completed work.

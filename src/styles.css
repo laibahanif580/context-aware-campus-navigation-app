@@ -5,6 +5,7 @@
  *   build resolves @import from the filesystem. Load those with a <link> in the head() of
  *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
+@import "leaflet/dist/leaflet.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -57,6 +58,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-teal: var(--brand-teal);
+  --color-map-path: var(--map-path);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --font-sans: "Inter", sans-serif;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -74,25 +82,31 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.982 0.004 250);
+  --foreground: oklch(0.28 0.022 250);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.28 0.022 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.28 0.022 250);
+  --primary: oklch(0.315 0.05 248);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.025 238);
+  --secondary-foreground: oklch(0.43 0.07 239);
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.54 0.026 249);
+  --accent: oklch(0.94 0.045 180);
+  --accent-foreground: oklch(0.34 0.08 178);
+  --destructive: oklch(0.57 0.16 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.012 249);
+  --input: oklch(0.91 0.012 249);
+  --ring: oklch(0.62 0.105 179);
+  --brand-secondary: oklch(0.43 0.07 239);
+  --brand-teal: oklch(0.62 0.105 179);
+  --map-path: oklch(0.76 0.025 247);
+  --status-success: oklch(0.54 0.11 161);
+  --status-warning: oklch(0.72 0.14 76);
+  --status-error: oklch(0.57 0.16 27);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -110,25 +124,31 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.22 0.025 249);
+  --foreground: oklch(0.97 0.006 248);
+  --card: oklch(0.27 0.026 249);
+  --card-foreground: oklch(0.97 0.006 248);
+  --popover: oklch(0.27 0.026 249);
+  --popover-foreground: oklch(0.97 0.006 248);
+  --primary: oklch(0.73 0.08 236);
+  --primary-foreground: oklch(0.22 0.025 249);
+  --secondary: oklch(0.34 0.035 240);
+  --secondary-foreground: oklch(0.9 0.02 240);
+  --muted: oklch(0.31 0.025 249);
+  --muted-foreground: oklch(0.75 0.02 249);
+  --accent: oklch(0.35 0.045 180);
+  --accent-foreground: oklch(0.9 0.04 180);
+  --destructive: oklch(0.68 0.15 27);
+  --destructive-foreground: oklch(0.97 0.006 248);
+  --border: oklch(0.4 0.02 249);
+  --input: oklch(0.4 0.02 249);
+  --ring: oklch(0.75 0.12 179);
+  --brand-secondary: oklch(0.73 0.08 236);
+  --brand-teal: oklch(0.75 0.12 179);
+  --map-path: oklch(0.57 0.02 249);
+  --status-success: oklch(0.72 0.12 161);
+  --status-warning: oklch(0.8 0.14 76);
+  --status-error: oklch(0.68 0.15 27);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -152,5 +172,345 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-width: 320px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 3px;
+  }
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.app-header-inner {
+  display: flex;
+  width: min(100% - 2rem, 80rem);
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 1rem;
+  margin-inline: auto;
+}
+
+.brand-lockup {
+  gap: 0.65rem;
+  padding-inline: 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.brand-lockup > span:last-child > span {
+  color: var(--brand-secondary);
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.brand-mark svg {
+  width: 1.2rem;
+}
+
+.nav-link {
+  min-height: 2.5rem;
+  padding-inline: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.nav-link-active {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.profile-button {
+  gap: 0.55rem;
+  padding-inline: 0.4rem;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.campus-hero {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.campus-hero-inner {
+  display: grid;
+  width: min(100% - 2rem, 80rem);
+  gap: 2rem;
+  margin-inline: auto;
+  padding-block: 2.5rem;
+}
+
+.campus-hero-copy {
+  align-self: center;
+  padding-block: 0.5rem;
+}
+
+.hero-kicker,
+.section-eyebrow {
+  color: var(--brand-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero-kicker {
+  color: var(--brand-teal);
+}
+
+.campus-hero-copy h1 {
+  max-width: 13ch;
+  margin-top: 0.8rem;
+  font-size: 2.65rem;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.campus-hero-copy h1 span {
+  color: var(--brand-teal);
+}
+
+.campus-hero-copy > p {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: color-mix(in oklab, var(--primary-foreground) 82%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.home-search-form {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  border-radius: 0.4rem;
+  background: var(--card);
+  padding: 0.4rem 0.45rem 0.4rem 0.9rem;
+  color: var(--foreground);
+}
+
+.home-search-form input {
+  min-width: 0;
+}
+
+.campus-hero-map {
+  min-height: 17rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 24%, transparent);
+  border-radius: 0.45rem;
+  background: var(--card);
+}
+
+.profile-choice,
+.quick-access,
+.route-choice,
+.endpoint-picker {
+  width: 100%;
+  height: auto;
+  min-height: 4.75rem;
+  justify-content: flex-start;
+  white-space: normal;
+  border-radius: 0.4rem;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.profile-choice-active,
+.route-choice-active {
+  border-color: var(--brand-teal);
+  background: color-mix(in oklab, var(--accent) 64%, var(--card));
+}
+
+.schedule-card {
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--card);
+  padding: 1.1rem;
+}
+
+.sample-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--secondary);
+  padding: 0.25rem 0.55rem;
+  color: var(--secondary-foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.map-key-dot,
+.map-key-line,
+.map-key-closed {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand-secondary);
+}
+
+.map-key-line,
+.map-key-closed {
+  width: 1.25rem;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: var(--brand-teal);
+}
+
+.map-key-closed {
+  background: var(--status-error);
+}
+
+.campus-leaflet {
+  z-index: 0;
+  background: var(--muted);
+}
+
+.campus-marker-host {
+  border: 0;
+  background: transparent;
+}
+
+.campus-map-pin {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  transform: rotate(-45deg);
+  border: 2px solid var(--card);
+  border-radius: 50% 50% 50% 0;
+  background: var(--brand-secondary);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--foreground) 24%, transparent);
+}
+
+.campus-map-pin.is-selected {
+  background: var(--brand-teal);
+}
+
+.campus-map-pin.is-start {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.indoor-plan-surface {
+  background-color: var(--muted);
+}
+
+.indoor-plan-room {
+  position: absolute;
+  border: 2px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--card);
+}
+
+.room-north {
+  top: 9%;
+  right: 7%;
+  left: 7%;
+  height: 27%;
+}
+
+.room-east {
+  top: 36%;
+  right: 7%;
+  width: 35%;
+  height: 45%;
+}
+
+.room-south {
+  bottom: 8%;
+  left: 7%;
+  width: 48%;
+  height: 25%;
+}
+
+.indoor-plan-corridor {
+  position: absolute;
+  top: 43%;
+  left: 7%;
+  width: 86%;
+  height: 0.95rem;
+  background: var(--secondary);
+}
+
+.indoor-room-position {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 64rem) {
+  .campus-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
+    align-items: center;
+    gap: 3rem;
+    padding-block: 3.5rem;
+  }
+
+  .campus-hero-map {
+    min-height: 23rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .app-header-inner {
+    width: calc(100% - 1.5rem);
+    gap: 0.4rem;
+  }
+
+  .campus-hero-inner {
+    width: calc(100% - 2rem);
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  .campus-hero-copy h1 {
+    font-size: 2.2rem;
+  }
+
+  .home-search-form {
+    flex-wrap: wrap;
+    padding: 0.65rem;
+  }
+
+  .home-search-form > button {
+    width: 100%;
+  }
+
+  .campus-hero-map {
+    min-height: 15rem;
+  }
+
+  .indoor-plan-surface {
+    min-height: 22rem;
+    padding: 0.75rem;
   }
 }
