@@ -352,7 +352,8 @@ export function CampusApp() {
               <Input
                 aria-label="Search buildings, rooms, offices or facilities"
                 className="border-0 bg-transparent shadow-none focus-visible:ring-0"
-                placeholder="Search buildings, rooms, offices or facilities"
+                placeholder="Search campus locations"
+                style={{}}
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />

@@ -22,12 +22,36 @@ export function QrLocationScanner({ onLocationFound }: QrLocationScannerProps) {
     const createSampleCode = async () => {
       try {
         const qrModule = await import("qrcode");
+        const theme = getComputedStyle(document.documentElement);
+        const colorToHex = (value: string) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1;
+          canvas.height = 1;
+          const context = canvas.getContext("2d");
+          if (!context) return null;
+
+          context.fillStyle = value;
+          context.fillRect(0, 0, 1, 1);
+          const pixel = context.getImageData(0, 0, 1, 1).data;
+          const red = pixel[0];
+          const green = pixel[1];
+          const blue = pixel[2];
+          if (red === undefined || green === undefined || blue === undefined) return null;
+
+          return `#${[red, green, blue]
+            .map((channel) => channel.toString(16).padStart(2, "0"))
+            .join("")}`;
+        };
+        const dark = colorToHex(theme.getPropertyValue("--primary").trim());
+        const light = colorToHex(theme.getPropertyValue("--card").trim());
+        if (!dark || !light) throw new Error("QR colors could not be resolved.");
+
         const image = await qrModule.default.toDataURL("CAMPUSNAV:main-entrance", {
           margin: 1,
           width: 176,
           color: {
-            dark: "#17324D",
-            light: "#FFFFFF",
+            dark,
+            light,
           },
         });
         if (!disposed) setQrImage(image);

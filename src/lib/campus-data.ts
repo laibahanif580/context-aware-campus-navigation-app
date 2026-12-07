@@ -42,6 +42,15 @@ export interface CampusBuildingPlan {
   id: string;
   name: string;
   floors: CampusFloor[];
+  connections: CampusIndoorConnection[];
+}
+
+export interface CampusIndoorConnection {
+  fromRoomId: string;
+  toRoomId: string;
+  distanceMeters: number;
+  connector: "corridor" | "lift" | "stairs";
+  isStepFree: boolean;
 }
 
 export const CAMPUS_NAME = "Northbridge University";
@@ -495,6 +504,18 @@ export const CAMPUS_BUILDING_PLANS: CampusBuildingPlan[] = [
         ],
       },
     ],
+    connections: [
+      { fromRoomId: "science-entry", toRoomId: "science-lobby", distanceMeters: 25, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lobby", toRoomId: "science-lift", distanceMeters: 28, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lift", toRoomId: "science-lab-1", distanceMeters: 25, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lobby", toRoomId: "science-help", distanceMeters: 38, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lift-2", toRoomId: "cs-department", distanceMeters: 30, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lift-2", toRoomId: "study-room", distanceMeters: 35, connector: "corridor", isStepFree: true },
+      { fromRoomId: "cs-department", toRoomId: "cs-301", distanceMeters: 30, connector: "corridor", isStepFree: true },
+      { fromRoomId: "study-room", toRoomId: "cs-301", distanceMeters: 24, connector: "corridor", isStepFree: true },
+      { fromRoomId: "cs-301", toRoomId: "seminar-204", distanceMeters: 22, connector: "corridor", isStepFree: true },
+      { fromRoomId: "science-lift", toRoomId: "science-lift-2", distanceMeters: 42, connector: "lift", isStepFree: true },
+    ],
   },
   {
     id: "admin-office",
@@ -518,6 +539,16 @@ export const CAMPUS_BUILDING_PLANS: CampusBuildingPlan[] = [
           { id: "admin-lift-2", name: "Lift", category: "Lift", x: 78, y: 36 },
         ],
       },
+    ],
+    connections: [
+      { fromRoomId: "admin-entry", toRoomId: "admin-lobby", distanceMeters: 25, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lobby", toRoomId: "admin-102", distanceMeters: 30, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lobby", toRoomId: "admin-104", distanceMeters: 42, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lobby", toRoomId: "admin-lift", distanceMeters: 24, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lift-2", toRoomId: "admin-meeting", distanceMeters: 30, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lift-2", toRoomId: "admin-records", distanceMeters: 34, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-meeting", toRoomId: "admin-records", distanceMeters: 25, connector: "corridor", isStepFree: true },
+      { fromRoomId: "admin-lift", toRoomId: "admin-lift-2", distanceMeters: 40, connector: "lift", isStepFree: true },
     ],
   },
 ];

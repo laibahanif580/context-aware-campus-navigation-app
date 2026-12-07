@@ -45,6 +45,9 @@ export function CampusMap({
             zoomControl: true,
             scrollWheelZoom: false,
             attributionControl: true,
+            zoomAnimation: false,
+            fadeAnimation: false,
+            markerZoomAnimation: false,
           })
           .setView([37.42295, -122.08415], 17);
         map = createdMap;
@@ -126,9 +129,12 @@ export function CampusMap({
         });
 
         const mapBounds = leaflet.latLngBounds(CAMPUS_LOCATIONS.map((location) => location.coordinates));
-        createdMap.fitBounds(mapBounds, { padding: [28, 28], maxZoom: 18 });
+        createdMap.fitBounds(mapBounds, { padding: [28, 28], maxZoom: 18, animate: false });
         setMapReady(true);
-        resizeObserver = new ResizeObserver(() => createdMap.invalidateSize());
+        resizeObserver = new ResizeObserver(() => {
+          if (disposed) return;
+          createdMap.invalidateSize({ animate: false });
+        });
         resizeObserver.observe(element);
       } catch {
         if (!disposed) setMapError(true);
@@ -140,7 +146,10 @@ export function CampusMap({
     return () => {
       disposed = true;
       resizeObserver?.disconnect();
-      map?.remove();
+      const activeMap = map;
+      map = null;
+      activeMap?.stop();
+      activeMap?.remove();
     };
   }, [closedPathwayIds, onSelectLocation, route, selectedLocationId, startLocationId]);
 
@@ -162,7 +171,7 @@ export function CampusMap({
           The map could not load. Search and route planning are still available.
         </div>
       ) : null}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded-sm border border-border bg-card/95 px-2 py-1 text-[10px] font-medium uppercase text-muted-foreground">
+      <div className="pointer-events-none absolute left-3 top-3 rounded-sm border border-border bg-card/95 px-2 py-1 text-[10px] font-medium uppercase text-muted-foreground">
         Illustrative sample campus
       </div>
     </div>

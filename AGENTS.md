@@ -32,4 +32,5 @@ use the editor.
 <!-- CAMPUSNAV:BEGIN -->
 ## CampusNav architecture
 - Keep the navigation views on `/` with illustrative campus data and pure route helpers in browser-safe modules; this keeps the prototype self-contained and route logic independently testable.
+- Model indoor room connections in the campus demo data and calculate paths in a pure helper so floor-to-floor routes remain independently testable.
 <!-- CAMPUSNAV:END -->
