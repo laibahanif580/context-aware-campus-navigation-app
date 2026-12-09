@@ -46,6 +46,7 @@ import {
   type RouteMode,
 } from "@/lib/campus-data";
 import { calculateCampusRoute, getCampusLocation, searchCampusLocations } from "@/lib/campus-routing";
+import { calculateIndoorRoute } from "@/lib/indoor-routing";
 
 type ViewId =
   | "home"
@@ -66,6 +67,7 @@ type ViewId =
   | "help";
 
 type ProfileId = "student" | "visitor" | "stepfree";
+type IndoorSelectionTarget = "start" | "destination";
 type SearchCategory = "All locations" | "Buildings" | "Classrooms" | "Departments" | "Offices" | "Facilities";
 
 const PAGE_TITLES: Record<ViewId, { title: string; description: string }> = {
@@ -127,6 +129,27 @@ const SEARCH_CATEGORIES: SearchCategory[] = [
   "Offices",
   "Facilities",
 ];
+
+const INDOOR_ROOM_LOCATION_IDS: Record<string, string> = {
+  "science-entry": "science-block",
+  "science-lobby": "science-block",
+  "science-lift": "science-block",
+  "science-lab-1": "science-block",
+  "science-help": "science-block",
+  "science-lift-2": "science-block",
+  "study-room": "science-block",
+  "cs-department": "computer-science",
+  "cs-301": "computer-science",
+  "seminar-204": "seminar-204",
+  "admin-entry": "admin-office",
+  "admin-lobby": "admin-office",
+  "admin-102": "admin-office",
+  "admin-104": "student-services",
+  "admin-lift": "admin-office",
+  "admin-meeting": "admin-office",
+  "admin-records": "admin-office",
+  "admin-lift-2": "admin-office",
+};
 
 function PageHeading({
   eyebrow,
@@ -209,7 +232,9 @@ export function CampusApp() {
   const [closedPathwayIds, setClosedPathwayIds] = useState<string[]>([]);
   const [navigationStep, setNavigationStep] = useState(0);
   const [buildingId, setBuildingId] = useState("science-block");
-  const [floorIndex, setFloorIndex] = useState(0);
+  const [floorIndex, setFloorIndex] = useState(1);
+  const [indoorStartRoomId, setIndoorStartRoomId] = useState("science-entry");
+  const [indoorSelectionTarget, setIndoorSelectionTarget] = useState<IndoorSelectionTarget>("destination");
   const [selectedRoomId, setSelectedRoomId] = useState("cs-301");
 
   useEffect(() => {
@@ -319,19 +344,41 @@ export function CampusApp() {
   };
 
   const selectIndoorRoom = (roomId: string) => {
+    if (indoorSelectionTarget === "start") {
+      setIndoorStartRoomId(roomId);
+      return;
+    }
+
     setSelectedRoomId(roomId);
-    const roomLocation: Record<string, string> = {
-      "cs-department": "computer-science",
-      "cs-301": "computer-science",
-      "seminar-204": "seminar-204",
-      "admin-102": "admin-office",
-      "admin-104": "student-services",
-    };
-    const locationId = roomLocation[roomId];
+    const locationId = INDOOR_ROOM_LOCATION_IDS[roomId];
     if (locationId) {
       setSelectedLocationId(locationId);
       setDestinationLocationId(locationId);
     }
+  };
+
+  const chooseIndoorBuilding = (nextBuildingId: string) => {
+    const nextBuilding = CAMPUS_BUILDING_PLANS.find((building) => building.id === nextBuildingId);
+    if (!nextBuilding) return;
+
+    const firstFloor = nextBuilding.floors[0];
+    const destinationFloorIndex = nextBuilding.floors.length - 1;
+    const destinationFloor = nextBuilding.floors[destinationFloorIndex];
+    const startRoom = firstFloor?.rooms.find((room) => room.category === "Entrance") ?? firstFloor?.rooms[0];
+    const destinationRoom = destinationFloor?.rooms.find((room) => room.category !== "Lift") ?? destinationFloor?.rooms[0];
+
+    setBuildingId(nextBuildingId);
+    setFloorIndex(destinationFloorIndex);
+    if (startRoom) setIndoorStartRoomId(startRoom.id);
+    if (destinationRoom) {
+      setSelectedRoomId(destinationRoom.id);
+      const locationId = INDOOR_ROOM_LOCATION_IDS[destinationRoom.id];
+      if (locationId) {
+        setSelectedLocationId(locationId);
+        setDestinationLocationId(locationId);
+      }
+    }
+    setIndoorSelectionTarget("destination");
   };
 
   const profileName = PROFILE_OPTIONS.find((option) => option.id === profile)?.label ?? "Student";
@@ -849,6 +896,10 @@ export function CampusApp() {
   const renderIndoor = () => {
     const selectedBuilding = CAMPUS_BUILDING_PLANS.find((building) => building.id === buildingId) ?? CAMPUS_BUILDING_PLANS[0];
     const selectedFloor = selectedBuilding?.floors[floorIndex];
+    const allRooms = selectedBuilding?.floors.flatMap((floor) => floor.rooms) ?? [];
+    const indoorStartRoom = allRooms.find((room) => room.id === indoorStartRoomId);
+    const indoorDestinationRoom = allRooms.find((room) => room.id === selectedRoomId);
+    const indoorRoute = calculateIndoorRoute(buildingId, indoorStartRoomId, selectedRoomId);
     return (
       <>
         <PageHeading title={pageInfo.title} description={pageInfo.description}>
@@ -857,21 +908,52 @@ export function CampusApp() {
         <div className="mb-5 flex flex-wrap items-center gap-2">
           <span className="mr-1 text-sm font-medium">Building</span>
           {CAMPUS_BUILDING_PLANS.map((building) => (
-            <Button key={building.id} variant={building.id === buildingId ? "default" : "outline"} size="sm" onClick={() => { setBuildingId(building.id); setFloorIndex(0); setSelectedRoomId(""); }} aria-pressed={building.id === buildingId}>{building.name}</Button>
+            <Button key={building.id} variant={building.id === buildingId ? "default" : "outline"} size="sm" onClick={() => chooseIndoorBuilding(building.id)} aria-pressed={building.id === buildingId}>{building.name}</Button>
           ))}
+        </div>
+        <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Choose which indoor route point to set">
+          <span className="mr-1 text-sm font-medium">Set next room as</span>
+          <Button variant={indoorSelectionTarget === "start" ? "default" : "outline"} size="sm" onClick={() => setIndoorSelectionTarget("start")} aria-pressed={indoorSelectionTarget === "start"}>Starting room</Button>
+          <Button variant={indoorSelectionTarget === "destination" ? "default" : "outline"} size="sm" onClick={() => setIndoorSelectionTarget("destination")} aria-pressed={indoorSelectionTarget === "destination"}>Destination</Button>
         </div>
         <div className="mb-5 flex flex-wrap items-center gap-2">
           <span className="mr-1 text-sm font-medium">Floor</span>
           {selectedBuilding?.floors.map((floor, index) => (
-            <Button key={floor.label} variant={index === floorIndex ? "secondary" : "outline"} size="sm" onClick={() => { setFloorIndex(index); setSelectedRoomId(""); }} aria-pressed={index === floorIndex}>{floor.label}</Button>
+            <Button key={floor.label} variant={index === floorIndex ? "secondary" : "outline"} size="sm" onClick={() => setFloorIndex(index)} aria-pressed={index === floorIndex}>{floor.label}</Button>
           ))}
         </div>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <IndoorFloorPlan buildingId={buildingId} floorIndex={floorIndex} selectedRoomId={selectedRoomId} onSelectRoom={selectIndoorRoom} />
+          <IndoorFloorPlan
+            buildingId={buildingId}
+            floorIndex={floorIndex}
+            selectedRoomId={selectedRoomId}
+            startRoomId={indoorStartRoomId}
+            routeRoomIds={indoorRoute?.roomIds ?? []}
+            onSelectRoom={selectIndoorRoom}
+          />
           <aside className="border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <p className="section-eyebrow">Selected room</p>
-            <h2 className="mt-2 text-lg font-semibold">{selectedFloor?.rooms.find((room) => room.id === selectedRoomId)?.name ?? "Choose a room"}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{selectedFloor?.label ?? ""} · {selectedBuilding?.name ?? ""}</p>
+            <p className="section-eyebrow">Indoor route</p>
+            <h2 className="mt-2 text-lg font-semibold">{indoorStartRoom?.name ?? "Choose a starting room"} to {indoorDestinationRoom?.name ?? "Choose a destination"}</h2>
+            {indoorRoute ? (
+              <div className="mt-4 space-y-3" aria-live="polite">
+                <p className="text-sm"><span className="font-semibold">Sample distance:</span> {indoorRoute.distanceMeters} m</p>
+                <p className="text-sm leading-6 text-muted-foreground">
+                  {indoorRoute.connections.some((connection) => connection.connector === "lift")
+                    ? "This sample route uses a lift to connect floors."
+                    : "This sample route follows indoor corridors on the selected floor."}
+                </p>
+                <ol className="space-y-2 border-l border-border pl-3">
+                  {indoorRoute.connections.map((connection, index) => (
+                    <li key={`${connection.fromRoomId}-${connection.toRoomId}`} className="text-xs leading-5 text-muted-foreground">
+                      <span className="font-medium text-foreground">Step {index + 1}:</span> {connection.connector === "lift" ? "Take the sample lift" : "Follow the sample corridor"} · {connection.distanceMeters} m
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : (
+              <p className="mt-2 text-sm leading-6 text-muted-foreground" aria-live="polite">No sample indoor connection exists between these rooms. Choose another room or building.</p>
+            )}
+            <p className="mt-4 text-xs text-muted-foreground">{selectedFloor?.label ?? ""} · {selectedBuilding?.name ?? ""} · illustrative route data</p>
             <Button className="mt-5 w-full" disabled={!getCampusLocation(destinationLocationId)} onClick={() => generateRoute(routeMode)}><RouteIcon aria-hidden="true" /> Route to selected location</Button>
             <div className="mt-6 flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
